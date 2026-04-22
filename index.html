@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PNK - Elite Secured Portal</title>
+    <style>
+        /* Desain Mewah & Futuristik */
+        :root {
+            --neon-blue: #00f2ff;
+            --neon-red: #ff0044;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: radial-gradient(circle at center, #111, #000);
+            color: #fff;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Animasi Background Partikel Bergerak */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background-image: radial-gradient(#ffffff0a 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 100s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes moveBackground {
+            from { transform: translate(0, 0); }
+            to { transform: translate(-50%, -50%); }
+        }
+
+        .container {
+            width: 400px;
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            animation: containerEntry 1s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+        }
+
+        @keyframes containerEntry {
+            from { opacity: 0; transform: scale(0.9) translateY(30px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        h2 {
+            text-align: center;
+            font-weight: 300;
+            letter-spacing: 5px;
+            color: var(--neon-blue);
+            margin-bottom: 30px;
+            text-shadow: 0 0 15px var(--neon-blue);
+        }
+
+        /* Styling Baris Intro Terpisah */
+        .section {
+            border-bottom: 1px solid var(--border);
+            padding: 15px 0;
+            transition: 0.3s;
+        }
+
+        .section:hover { border-bottom-color: var(--neon-blue); }
+
+        .label {
+            display: block;
+            font-size: 10px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input::placeholder { color: #444; }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 30px;
+            background: linear-gradient(45deg, var(--neon-blue), #0066ff);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 242, 255, 0.5);
+        }
+
+        .scroll-area {
+            max-height: 400px;
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+
+        .scroll-area::-webkit-scrollbar { display: none; }
+
+        /* Layar Banned Mewah Tapi Seram */
+        #banScreen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            text-align: center;
+        }
+
+        .ban-content {
+            border: 1px solid var(--neon-red);
+            padding: 50px;
+            box-shadow: 0 0 50px var(--neon-red);
+            animation: glitch 0.2s infinite;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            50% { transform: translate(-2px, 2px); }
+            100% { transform: translate(2px, -2px); }
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <audio id="clickSound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+
+    <div id="banScreen">
+        <div class="ban-content">
+            <h1 style="color: var(--neon-red); font-size: 40px; margin-bottom: 20px;">SISTEM TERKUNCI</h1>
+            <p>Anomali Data Terdeteksi.</p>
+            <p>Identitas Anda Telah Dihapus dari Protokol PNK.</p>
+        </div>
+    </div>
+
+    <div id="loginPage" class="container">
+        <h2>LOGIN</h2>
+        <div class="section">
+            <span class="label">User Identification</span>
+            <input type="text" id="u" placeholder="Enter ID">
+        </div>
+        <div class="section">
+            <span class="label">Access Password</span>
+            <input type="password" id="p" placeholder="Enter Key">
+        </div>
+        <button onclick="goIntro()">INITIALIZE</button>
+    </div>
+
+    <div id="introPage" class="container hidden">
+        <h2>REGISTRATION</h2>
+        <div class="scroll-area">
+            <div class="section">
+                <span class="label">Bagian 1: Nama Lengkap</span>
+                <input type="text" id="nama" placeholder="Full Name">
+            </div>
+            <div class="section">
+                <span class="label">Bagian 2: Umur</span>
+                <input type="number" id="umur" placeholder="Age">
+            </div>
+            <div class="section">
+                <span class="label">Bagian 3: Tanggal Lahir</span>
+                <input type="date" id="tgl">
+            </div>
+            <div class="section">
+                <span class="label">Bagian 4: Gender</span>
+                <select id="jk">
+                    <option value="">Select Gender</option>
+                    <option value="Laki-laki">Laki-laki</option>
+                    <option value="Perempuan">Perempuan</option>
+                </select>
+            </div>
+            <div class="section">
+                <span class="label">Bagian 5: TikTok</span>
+                <input type="text" id="tt" placeholder="@username">
+            </div>
+            <div class="section">
+                <span class="label">Bagian 6: Asal</span>
+                <input type="text" id="asal" placeholder="Origin">
+            </div>
+            <div class="section">
+                <span class="label">Bagian 7: Alasan</span>
+                <input type="text" id="alasan" placeholder="Reason for Joining">
+            </div>
+        </div>
+        <button onclick="checkAI()">SUBMIT IDENTITY</button>
+    </div>
+
+    <script>
+        const sfx = document.getElementById('clickSound');
+
+        function goIntro() {
+            sfx.play();
+            if(document.getElementById('u').value !== "") {
+                document.getElementById('loginPage').classList.add('hidden');
+                document.getElementById('introPage').classList.remove('hidden');
+            }
+        }
+
+        function checkAI() {
+            sfx.play();
+            const n = document.getElementById('nama').value;
+            const u = parseInt(document.getElementById('umur').value);
+            
+            // AI Penjaga (Blokir Nama Rusak/Simbol)
+            const regexHanyaHuruf = /^[a-zA-Z\s]+$/;
+
+            if (!regexHanyaHuruf.test(n) || isNaN(u)) {
+                // Eksekusi Banned
+                localStorage.setItem("pnk_banned", "true");
+                document.getElementById('banScreen').style.display = 'flex';
+                document.body.classList.add('banned-anim');
+            } else {
+                alert("Verifikasi Sukses.");
+                window.location.href = "https://chat.whatsapp.com/KJQGOzP9OazAF3MbyUFx65?mode=gi_t";
+            }
+        }
+
+        window.onload = function() {
+            if(localStorage.getItem("pnk_banned") === "true") {
+                document.getElementById('banScreen').style.display = 'flex';
+            }
+        }
+
+        // Keamanan Tersembunyi (Blokir Inspect)
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.onkeydown = function(e) { if(e.keyCode == 123) return false; };
+    </script>
+</body>
+</html>
